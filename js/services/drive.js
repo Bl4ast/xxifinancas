@@ -14,7 +14,8 @@ async function call(url, options = {}) {
   const res = await fetch(`https://www.googleapis.com/${url}`, { ...options, headers: { Authorization: `Bearer ${token}`, ...options.headers } });
   if (res.status === 401) token = null;
   if (!res.ok) throw new Error(`Drive respondeu ${res.status}. Conecte novamente.`);
-  return res.json();
+   const text = await res.text();
+  return text.trim() ? JSON.parse(text) : null;
 }
 let fileId = null;
 async function find() {
